@@ -3,15 +3,15 @@ import sys
 
 import streamlit as st
 
-from mutimodal_rag import preprocess_file,answer_query
-
+from backend.vectorstore import build_store
+from backend.mmrag import answer_query
 import base64
 
 #add current working dir to sys path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 #set page config
-st.set_page_config(page_title='Interact with PDF',
+st.set_page_config(page_title='Documind',
                    layout='wide',initial_sidebar_state='expanded')
 
 
@@ -39,7 +39,7 @@ if uploaded_file is not None:
         progress_bar_main = st.progress(0)
 
         #preprocess and save the retriver
-        st.session_state['retriever'] = preprocess_file(
+        st.session_state['retriever'] = build_store(
             uploaded_file,
             progress_bar_main,
             progress_bar_text
@@ -52,7 +52,7 @@ if st.sidebar.button("Reset / Clear PDF"):
     st.sidebar.success("PDF cleared. Upload a new file to continue.")
 
 #----- Main Page ----
-st.title('Multimodal RAG App')
+st.title('Documind')
 st.markdown('This multimodal app allows you to talk to any pdf file having text,images,tables,formulas etc')
 st.markdown('To get started, upload your file from the sidebar')
 
